@@ -1,0 +1,306 @@
+---
+import '../styles/global.css';
+import { SEO_PAGE_LIST } from '../data/seoPages';
+import { absoluteUrl, withBase } from '../lib/site';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  breadcrumbs = [],
+  structuredData = [],
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = absoluteUrl(canonicalPath);
+const ogImageUrl = absoluteUrl('/og-image.png');
+
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
+
+const navLinks = [
+  { label: 'Generator', href: '/' },
+  { label: 'Photo to Blocks', href: '/photo-to-minecraft-blocks' },
+  { label: 'Pixel Art', href: '/minecraft-pixel-art-generator' },
+  { label: 'Materials', href: '/minecraft-material-calculator' },
+  { label: 'Palettes', href: '/minecraft-block-palette' },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const homeHref = withBase('/');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" sizes="48x48" href={withBase('/favicon-48.png')} />
+    <link rel="icon" type="image/png" sizes="96x96" href={withBase('/favicon-96.png')} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
+
+    {gscToken && <meta name="google-site-verification" content={gscToken} />}
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BlockBlueprint" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BlockBlueprint — Image to Minecraft Block Blueprints, 3D Voxel Preview, and Guided Build Mode" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Theme initialization (no FOUC) -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('bb_theme');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    {
+      gaId && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+          <script
+            is:inline
+            define:vars={{ gaId }}
+          >
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', gaId, { anonymize_ip: true });
+          </script>
+        </>
+      )
+    }
+
+    {
+      structuredData.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={homeHref} class="brand-link" aria-label="BlockBlueprint Home">
+          <span class="brand-mark" aria-hidden="true">
+            <span style="background:#4CAF50"></span>
+            <span style="background:#2E7D32"></span>
+            <span style="background:#2E7D32"></span>
+            <span style="background:#81C784"></span>
+          </span>
+          <span>BlockBlueprint</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          {
+            navLinks.map((item) => {
+              const target = withBase(item.href);
+              const normalizedTarget = target.replace(/\/$/, '') || '/';
+              return (
+                <a
+                  href={target}
+                  class="nav-link"
+                  aria-current={currentPath === normalizedTarget ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="theme-toggle"
+            aria-label="Toggle light and dark theme"
+          >
+            <span id="theme-toggle-label">Dark Mode</span>
+          </button>
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+        {
+          navLinks.map((item) => {
+            const target = withBase(item.href);
+            const normalizedTarget = target.replace(/\/$/, '') || '/';
+            return (
+              <a
+                href={target}
+                class="nav-link"
+                aria-current={currentPath === normalizedTarget ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+        <a href={withBase('/image-to-minecraft-blueprint')} class="nav-link">Image to Blueprint</a>
+        <a href={withBase('/minecraft-building-blueprint')} class="nav-link">Building Blueprint</a>
+      </nav>
+    </header>
+
+    <main>
+      {
+        breadcrumbs.length > 0 && (
+          <div class="container" style="padding-top: 14px;">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              {breadcrumbs.map((crumb, idx) => (
+                <>
+                  {idx > 0 && <span aria-hidden="true">/</span>}
+                  {crumb.href ? (
+                    <a href={withBase(crumb.href)}>{crumb.label}</a>
+                  ) : (
+                    <span aria-current="page">{crumb.label}</span>
+                  )}
+                </>
+              ))}
+            </nav>
+          </div>
+        )
+      }
+
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href={homeHref} class="brand-link" style="margin-bottom: 10px;">
+              <span class="brand-mark" aria-hidden="true">
+                <span style="background:#4CAF50"></span>
+                <span style="background:#2E7D32"></span>
+                <span style="background:#2E7D32"></span>
+                <span style="background:#81C784"></span>
+              </span>
+              <span>BlockBlueprint</span>
+            </a>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted); max-width: 34ch;">
+              Free, privacy-first image-to-Minecraft blueprint generator, 3D voxel viewer, guided step builder, and material stack calculator.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Blueprint Tools</h3>
+            <ul class="footer-links">
+              {
+                SEO_PAGE_LIST.slice(0, 3).map((p) => (
+                  <li>
+                    <a href={withBase(`/${p.slug}`)}>{p.navLabel}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Planning &amp; Palettes</h3>
+            <ul class="footer-links">
+              {
+                SEO_PAGE_LIST.slice(3).map((p) => (
+                  <li>
+                    <a href={withBase(`/${p.slug}`)}>{p.navLabel}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Project</h3>
+            <ul class="footer-links">
+              <li><a href={withBase('/about')}>About BlockBlueprint</a></li>
+              <li><a href={withBase('/privacy')}>Privacy Policy</a></li>
+              <li><a href={withBase('/contact')}>Contact</a></li>
+              <li><a href={withBase('/sitemap.xml')}>XML Sitemap</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>
+            BlockBlueprint &copy; {new Date().getFullYear()} • Processed locally in your browser.
+          </span>
+          <span>
+            Independent utility tool. Not an official Minecraft product or affiliated with Mojang or Microsoft.
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('theme-toggle-btn');
+        var label = document.getElementById('theme-toggle-label');
+        function syncLabel() {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          if (label) label.textContent = current === 'dark' ? 'Light Mode' : 'Dark Mode';
+        }
+        syncLabel();
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-theme') || 'light';
+            var next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('bb_theme', next); } catch (e) {}
+            syncLabel();
+          });
+        }
+
+        var menuBtn = document.getElementById('mobile-menu-btn');
+        var drawer = document.getElementById('mobile-nav-drawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            var open = drawer.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

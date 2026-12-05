@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="BlockBlueprint — Image to Minecraft Block Blueprint, 3D Voxel Preview, and Guided Build Mode">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131715" />
+      <stop offset="100%" stop-color="#1B221E" />
+    </linearGradient>
+    <pattern id="gridPat" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#4CAF50" stroke-opacity="0.09" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgGrad)" />
+  <rect width="1200" height="630" fill="url(#gridPat)" />
+
+  <!-- Subtle accent bar -->
+  <rect x="0" y="0" width="1200" height="8" fill="#4CAF50" />
+
+  <!-- Brand Mark -->
+  <g transform="translate(80, 96)">
+    <rect width="68" height="68" rx="10" fill="#232A26" stroke="#3B873E" stroke-width="2" />
+    <rect x="10" y="10" width="21" height="21" rx="2" fill="#4CAF50" />
+    <rect x="37" y="10" width="21" height="21" rx="2" fill="#2E7D32" />
+    <rect x="10" y="37" width="21" height="21" rx="2" fill="#2E7D32" />
+    <rect x="37" y="37" width="21" height="21" rx="2" fill="#81C784" />
+    <text x="88" y="47" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="38" font-weight="800" fill="#ECEEEB" letter-spacing="-0.8">BlockBlueprint</text>
+  </g>
+
+  <!-- Headline & concise value prop -->
+  <text x="80" y="255" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Image to Minecraft</text>
+  <text x="80" y="318" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="800" fill="#81C784" letter-spacing="-1">Block Blueprints</text>
+
+  <text x="80" y="382" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="500" fill="#B7C0BA">2D Pixel Grids • 3D Voxel Preview • Build Step Mode</text>
+  <text x="80" y="420" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="500" fill="#B7C0BA">Exact 64-Stack Material Lists • PDF, CSV &amp; GLB Exports</text>
+
+  <!-- Privacy badge -->
+  <rect x="80" y="478" width="380" height="52" rx="8" fill="#28732C" />
+  <text x="104" y="511" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">100% Free &amp; Local in Your Browser</text>
+
+  <!-- Right Side: Image-to-Grid -> 3D Voxel Showcase -->
+  <g transform="translate(700, 120)">
+    <!-- Source Pixel Card -->
+    <rect x="0" y="70" width="150" height="150" rx="8" fill="#232A26" stroke="#3E4942" stroke-width="2" />
+    <rect x="16" y="86" width="118" height="72" rx="3" fill="#E06100" />
+    <rect x="16" y="86" width="118" height="36" rx="3" fill="#2C4975" />
+    <circle cx="88" cy="126" r="18" fill="#F8C527" />
+    <polygon points="16,158 58,122 96,158" fill="#47474A" />
+    <polygon points="62,158 106,116 134,158" fill="#36393D" />
+    <rect x="16" y="158" width="118" height="46" fill="#2389C6" />
+    <text x="75" y="246" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#9DA6A0">SOURCE IMAGE</text>
+
+    <!-- Arrow -->
+    <path d="M 168 145 L 206 145 M 196 135 L 208 145 L 196 155" fill="none" stroke="#81C784" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Isometric 3D Voxel Wall Cluster -->
+    <g transform="translate(230, 30)">
+      <!-- Isometric voxel helper: each cube 32px step -->
+      <!-- Back/Top row -->
+      <g transform="translate(0,0)">
+        <polygon points="48,0 80,18 48,36 16,18" fill="#3AAFD9" />
+        <polygon points="16,18 48,36 48,72 16,54" fill="#2389C6" />
+        <polygon points="80,18 48,36 48,72 80,54" fill="#186090" />
+      </g>
+      <g transform="translate(32,18)">
+        <polygon points="48,0 80,18 48,36 16,18" fill="#F8C527" />
+        <polygon points="16,18 48,36 48,72 16,54" fill="#E0A510" />
+        <polygon points="80,18 48,36 48,72 80,54" fill="#B68206" />
+      </g>
+      <g transform="translate(64,36)">
+        <polygon points="48,0 80,18 48,36 16,18" fill="#F07613" />
+        <polygon points="16,18 48,36 48,72 16,54" fill="#D25D05" />
+        <polygon points="80,18 48,36 48,72 80,54" fill="#9E4202" />
+      </g>
+      <!-- Middle row -->
+      <g transform="translate(0,36)">
+        <polygon points="48,0 80,18 48,36 16,18" fill="#70B919" />
+        <polygon points="16,18 48,36 48,72 16,54" fill="#5EA818" />
+        <polygon points="80,18 48,36 48,72 80,54" fill="#407A10" />
+      </g>
+      <g transform="translate(32,54)">
+        <polygon points="48,0 80,18 48,36 16,18" fill="#81C784" />
+        <polygon points="16,18 48,36 48,72 16,54" fill="#4CAF50" />
+        <polygon points="80,18 48,36 48,72 80,54" fill="#2E7D32" />
+      </g>
+      <g transform="translate(64,72)">
+        <polygon points="48,0 80,18 48,36 16,18" fill="#9E9E9E" />
+        <polygon points="16,18 48,36 48,72 16,54" fill="#7D7D7D" />
+        <polygon points="80,18 48,36 48,72 80,54" fill="#545454" />
+      </g>
+      <!-- Foreground bottom accent cubes -->
+      <g transform="translate(-32,54)">
+        <polygon points="48,0 80,18 48,36 16,18" fill="#A2824E" />
+        <polygon points="16,18 48,36 48,72 16,54" fill="#8A6C3F" />
+        <polygon points="80,18 48,36 48,72 80,54" fill="#634B2A" />
+      </g>
+      <g transform="translate(0,72)">
+        <polygon points="48,0 80,18 48,36 16,18" fill="#CFD5D6" />
+        <polygon points="16,18 48,36 48,72 16,54" fill="#A9B0B2" />
+        <polygon points="80,18 48,36 48,72 80,54" fill="#7F8688" />
+      </g>
+      <g transform="translate(32,90)">
+        <polygon points="48,0 80,18 48,36 16,18" fill="#62EDE4" />
+        <polygon points="16,18 48,36 48,72 16,54" fill="#33CEC4" />
+        <polygon points="80,18 48,36 48,72 80,54" fill="#1F9A92" />
+      </g>
+    </g>
+    <text x="310" y="274" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#81C784">3D VOXEL BLUEPRINT</text>
+  </g>
+</svg>

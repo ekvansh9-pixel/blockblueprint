@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CORE_PAGE_META } from '../lib/site';
+
+const meta = CORE_PAGE_META.about;
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath="/about"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'About' },
+  ]}
+>
+  <section class="hero-compact pixel-grid-bg">
+    <div class="container">
+      <div class="hero-eyebrow">About the Project</div>
+      <h1>{meta.h1}</h1>
+      <p class="hero-lead">
+        A fast, free, privacy-first utility for turning images into buildable Minecraft-inspired 2D and 3D block blueprints.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container" style="max-width: 820px;">
+      <h2 class="section-heading">Why we built BlockBlueprint</h2>
+      <p style="color: var(--text-muted);">
+        Many pixel-art converters require uploading personal photos to remote servers, hide full-resolution exports behind paywalls, or dump raw unbuildable material lists containing dozens of rare blocks. BlockBlueprint runs completely locally in your web browser with zero accounts, zero API keys, and practical survival-oriented palettes.
+      </p>
+
+      <h2 class="section-heading" style="margin-top: 28px;">How color matching, 3D preview &amp; step mode work</h2>
+      <p style="color: var(--text-muted);">
+        Uploaded images are downsampled cleanly using progressive canvas area averaging before each cell is matched against your chosen block palette via either CIELAB perceptual distance or classic RGB Euclidean distance. Optional Floyd-Steinberg dithering distributes quantization error across neighboring blocks to soften gradients. Once generated, the same blueprint data powers the Three.js 3D Preview and row-by-row Build Step Mode.
+      </p>
+      <p style="color: var(--text-muted);">
+        <strong>Palette accuracy notice:</strong> BlockBlueprint&rsquo;s curated material library reflects representative sRGB shades inspired by default Java and Bedrock 1.20+ block textures. Custom resource packs, shaders, biome tinting, and in-game directional shadows alter how blocks look inside Minecraft.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

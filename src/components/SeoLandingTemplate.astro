@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlueprintStudio from './BlueprintStudio';
+import MaterialCalculatorWidget from './MaterialCalculatorWidget';
+import PaletteExplorer from './PaletteExplorer';
+import { SEO_PAGES, type SeoPageContent } from '../data/seoPages';
+import { absoluteUrl, withBase } from '../lib/site';
+
+export interface Props {
+  page: SeoPageContent;
+  showCalculatorWidget?: boolean;
+  showPaletteExplorer?: boolean;
+}
+
+const {
+  page,
+  showCalculatorWidget = false,
+  showPaletteExplorer = false,
+} = Astro.props;
+
+const homeUrl = absoluteUrl('/');
+const pageUrl = absoluteUrl(`/${page.slug}`);
+
+const relatedPages = page.relatedSlugs
+  .map((s) => SEO_PAGES[s])
+  .filter((p): p is SeoPageContent => Boolean(p));
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `BlockBlueprint — ${page.navLabel}`,
+    url: pageUrl,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and HTML5 Canvas (WebGL optional for 3D mode)',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    description: page.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: homeUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: page.navLabel,
+        item: pageUrl,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  canonicalPath={`/${page.slug}`}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: page.navLabel },
+  ]}
+  structuredData={structuredData}
+>
+  <section class="hero-compact pixel-grid-bg">
+    <div class="container">
+      <div class="hero-eyebrow">{page.eyebrow}</div>
+      <h1>{page.h1}</h1>
+      <p class="hero-lead">{page.lead}</p>
+    </div>
+  </section>
+
+  <section class="studio-section">
+    <div class="container">
+      {showCalculatorWidget && <MaterialCalculatorWidget client:load />}
+      {showPaletteExplorer && <PaletteExplorer client:load />}
+      {!showPaletteExplorer && (
+        <BlueprintStudio
+          client:load
+          initialPaletteId={page.studioConfig.initialPaletteId}
+          initialPresetId={page.studioConfig.initialPresetId}
+          initialDithering={page.studioConfig.initialDithering}
+          initialMatchingMethod={page.studioConfig.initialMatchingMethod}
+          initialOutlineMode={page.studioConfig.initialOutlineMode}
+        />
+      )}
+    </div>
+  </section>
+
+  {
+    showPaletteExplorer && (
+      <section class="content-section alt-bg">
+        <div class="container">
+          <h2 class="section-heading">Test Any Palette on a Live Image</h2>
+          <p class="section-intro">
+            Upload your own image or switch example presets below to preview how each curated palette renders in 2D, 3D, and Build Step Mode.
+          </p>
+          <BlueprintStudio
+            client:visible
+            initialPaletteId={page.studioConfig.initialPaletteId}
+            initialPresetId={page.studioConfig.initialPresetId}
+            initialDithering={page.studioConfig.initialDithering}
+            initialMatchingMethod={page.studioConfig.initialMatchingMethod}
+            initialOutlineMode={page.studioConfig.initialOutlineMode}
+          />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="content-section">
+    <div class="container" style="max-width: 880px;">
+      {
+        page.sections.map((sec) => (
+          <article style="margin-bottom: 28px;">
+            <h2 class="section-heading" style="font-size: 1.4rem;">{sec.heading}</h2>
+            {sec.paragraphs.map((p) => (
+              <p style="color: var(--text-muted); margin: 0 0 12px;">{p}</p>
+            ))}
+            {sec.bullets && (
+              <ul style="margin: 10px 0 0; padding-left: 20px; color: var(--text);">
+                {sec.bullets.map((b) => (
+                  <li style="margin-bottom: 6px;">{b}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="content-section alt-bg">
+    <div class="container">
+      <h2 class="section-heading">Related Minecraft Blueprint Tools</h2>
+      <p class="section-intro">
+        Explore focused workflows for photographic mosaics, pixel art borders, stack calculators, and curated block palettes.
+      </p>
+      <div class="steps-grid">
+        {
+          relatedPages.map((rel) => (
+            <div class="flat-item">
+              <h3>
+                <a href={withBase(`/${rel.slug}`)}>{rel.navLabel}</a>
+              </h3>
+              <p>{rel.lead}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        {
+          page.faqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.question}</summary>
+              <div class="faq-answer">{faq.answer}</div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

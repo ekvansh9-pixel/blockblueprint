@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GoogleSearchPreview, { type SeoPresetItem } from '../components/GoogleSearchPreview';
+import { SEO_PAGE_LIST } from '../data/seoPages';
+import { CORE_PAGE_META, DEPLOYMENT_HOME_URL, withBase } from '../lib/site';
+
+export function getStaticPaths() {
+  // Exclude this development-only SEO preview route from production static builds.
+  if (import.meta.env.PROD) {
+    return [];
+  }
+  return [{ params: { devSeoPreview: 'dev-seo-preview' } }];
+}
+
+const presets: SeoPresetItem[] = [
+  {
+    ...CORE_PAGE_META.home,
+    hasCanonical: true,
+    hasOgImage: true,
+  },
+  ...SEO_PAGE_LIST.map((p) => ({
+    path: `/${p.slug}`,
+    label: p.navLabel,
+    title: p.title,
+    description: p.description,
+    h1: p.h1,
+    hasCanonical: true,
+    hasOgImage: true,
+  })),
+  {
+    ...CORE_PAGE_META.about,
+    hasCanonical: true,
+    hasOgImage: true,
+  },
+  {
+    ...CORE_PAGE_META.privacy,
+    hasCanonical: true,
+    hasOgImage: true,
+  },
+  {
+    ...CORE_PAGE_META.contact,
+    hasCanonical: true,
+    hasOgImage: true,
+  },
+];
+---
+
+<BaseLayout
+  title="Google Search Preview (Dev Only) | BlockBlueprint"
+  description="Development-only Google organic search approximation tool for auditing BlockBlueprint metadata."
+  canonicalPath="/dev-seo-preview"
+  noindex={true}
+>
+  <section class="hero-compact pixel-grid-bg">
+    <div class="container">
+      <div class="hero-eyebrow">Development-Only Tool</div>
+      <h1>Google Search Appearance Preview</h1>
+      <p class="hero-lead">
+        Inspect actual BlockBlueprint page metadata, flag duplicate or missing fields, and approximate desktop and mobile Google Search results.
+      </p>
+    </div>
+  </section>
+
+  <section class="studio-section">
+    <div class="container">
+      <GoogleSearchPreview
+        client:load
+        presets={presets}
+        deploymentBaseUrl={DEPLOYMENT_HOME_URL}
+        faviconUrl={withBase('/favicon-48.png')}
+      />
+    </div>
+  </section>
+</BaseLayout>

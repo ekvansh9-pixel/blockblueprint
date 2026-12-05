@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CORE_PAGE_META } from '../lib/site';
+
+const meta = CORE_PAGE_META.contact;
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath="/contact"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Contact' },
+  ]}
+>
+  <section class="hero-compact pixel-grid-bg">
+    <div class="container">
+      <div class="hero-eyebrow">Support &amp; Feedback</div>
+      <h1>{meta.h1}</h1>
+      <p class="hero-lead">
+        Have feedback on block palette colors, 3D exports, or browser compatibility? Here is how to reach us.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container" style="max-width: 820px;">
+      <div class="flat-item" style="margin-bottom: 20px;">
+        <h3>Palette Corrections &amp; Feature Suggestions</h3>
+        <p>
+          If you notice a block hex shade that feels off in default textures or want a specific themed palette (such as Nether, End, or Copper variants), open an issue on the{' '}
+          <a href="https://github.com/ekvansh9-pixel/blockblueprint/issues" rel="noopener noreferrer">
+            BlockBlueprint GitHub Repository
+          </a>.
+        </p>
+      </div>
+
+      <div class="flat-item">
+        <h3>Before Reporting a Conversion Issue</h3>
+        <p>
+          Please include your browser name, image dimensions, chosen palette, and whether CIELAB or Dithering was enabled so we can reproduce the exact blueprint output.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

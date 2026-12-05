@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlueprintStudio from '../components/BlueprintStudio';
+import { PALETTES } from '../lib/palettes';
+import { SEO_PAGE_LIST } from '../data/seoPages';
+import { CORE_PAGE_META, absoluteUrl, withBase } from '../lib/site';
+
+const homeFaqs = [
+  {
+    question: 'Do I need an account or API key to use BlockBlueprint?',
+    answer:
+      'No. All blueprint generation, 3D previewing, step-by-step build mode, and PNG/CSV/PDF/GLB exports run free in your browser with no sign-up or API key.',
+  },
+  {
+    question: 'Are my uploaded photos sent to a server?',
+    answer:
+      'Never. Your JPG, PNG, or WebP files stay on your device and are processed locally with HTML5 Canvas and WebGL.',
+  },
+  {
+    question: 'Which Minecraft editions and versions do the block palettes match?',
+    answer:
+      'Palettes use representative sRGB shades calibrated to standard Java and Bedrock 1.20+ default textures. Resource packs, shaders, and directional in-game lighting can change how blocks appear.',
+  },
+  {
+    question: 'What is the difference between CIELAB and RGB matching?',
+    answer:
+      'CIELAB perceptual matching measures brightness and hue closer to human vision, producing natural skin tones and skies. RGB matching measures raw red/green/blue distance, which can work well for flat solid-color logos.',
+  },
+  {
+    question: 'How do I build a large blueprint row by row in Survival mode?',
+    answer:
+      'Switch to the Build Step Mode tab to step upward row by row from the ground with enlarged block strips, coordinate origins, local progress saving, or export a Printable PDF Construction Guide.',
+  },
+];
+
+const homeUrl = absoluteUrl('/');
+const meta = CORE_PAGE_META.home;
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'BlockBlueprint',
+    alternateName: ['Block Blueprint', 'BlockBlueprint Generator'],
+    url: homeUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'BlockBlueprint',
+    url: homeUrl,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and HTML5 Canvas (WebGL optional for 3D mode)',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    description: meta.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: homeFaqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath="/"
+  structuredData={structuredData}
+>
+  <!-- 2. Compact Hero (Above the Fold) -->
+  <section class="hero-compact pixel-grid-bg">
+    <div class="container">
+      <div class="hero-eyebrow">Free • Local Browser Processing • No Sign-Up</div>
+      <h1>{meta.h1}</h1>
+      <p class="hero-lead">
+        Upload any image to generate a scaled Minecraft pixel blueprint, explore it in 3D, follow row-by-row build steps, and export exact material stacks or a printable PDF guide.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3 & 4. Main Upload, Blueprint Generator & Interactive Example Blueprint -->
+  <section class="studio-section" aria-label="Blueprint generator workspace">
+    <div class="container">
+      <BlueprintStudio client:load />
+    </div>
+  </section>
+
+  <!-- 5. How the Tool Works -->
+  <section class="content-section alt-bg">
+    <div class="container">
+      <h2 class="section-heading">How BlockBlueprint Works</h2>
+      <p class="section-intro">
+        Every step runs inside your browser—from area-averaged grid sampling to 3D voxel preview and multi-page PDF construction sheets.
+      </p>
+      <div class="steps-grid">
+        <div class="flat-item">
+          <h3>1. Upload, Drop, or Paste</h3>
+          <p>
+            Add any JPG, PNG, or WebP file—or press <kbd>Ctrl+V</kbd> to paste a screenshot. Dimensions lock to your image&rsquo;s aspect ratio automatically.
+          </p>
+        </div>
+        <div class="flat-item">
+          <h3>2. Match Colors &amp; Tune Palette</h3>
+          <p>
+            Choose CIELAB perceptual or RGB matching, toggle Floyd-Steinberg dithering, simplify block variety with the Quality slider, or pick a survival-friendly palette.
+          </p>
+        </div>
+        <div class="flat-item">
+          <h3>3. Inspect in 3D &amp; Build Step Mode</h3>
+          <p>
+            Explore your wall in 3D with adjustable depth, follow row-by-row build steps with saved progress, or download PNG, CSV, GLB, and PDF guides.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Blueprint Features -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-heading">Built for Practical In-Game Building</h2>
+      <p class="section-intro">
+        Designed as a fast architectural utility rather than a toy converter.
+      </p>
+      <div class="feature-grid">
+        <div class="flat-item">
+          <h3>16-Block Chunk Grid &amp; Rulers</h3>
+          <p>
+            Green chunk lines every 16 blocks and numbered X/Y edges help you stay aligned with Minecraft&rsquo;s debug chunk grid.
+          </p>
+        </div>
+        <div class="flat-item">
+          <h3>Interactive 3D Voxel Preview</h3>
+          <p>
+            Inspect your blueprint as instanced 3D cubes, extrude wall thickness, slice layers, and export binary .GLB models.
+          </p>
+        </div>
+        <div class="flat-item">
+          <h3>Guided Build Step Mode</h3>
+          <p>
+            Build bottom-up row by row with enlarged block strips, Bottom-Left or Top-Left coordinates, and automatic browser progress saving.
+          </p>
+        </div>
+        <div class="flat-item">
+          <h3>Outline &amp; Transparency Modes</h3>
+          <p>
+            Keep transparent PNG areas as Air (empty) or fill them, and enable Outline Mode to frame sprites with a 1-block dark border.
+          </p>
+        </div>
+        <div class="flat-item">
+          <h3>64-Stack &amp; Shulker Math</h3>
+          <p>
+            Every material row calculates exact block counts, 64-item stacks with remainders, and percentage share of the build.
+          </p>
+        </div>
+        <div class="flat-item">
+          <h3>Printable PDF Construction Guide</h3>
+          <p>
+            Export a ready-to-print multi-page PDF featuring your gridded coordinate blueprint and a checkbox materials checklist.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Supported Palettes and Block Materials -->
+  <section class="content-section alt-bg">
+    <div class="container">
+      <h2 class="section-heading">Supported Palettes &amp; Block Materials</h2>
+      <p class="section-intro">
+        BlockBlueprint uses curated material sets inspired by default Java and Bedrock Edition block colors. We do not claim identical rendering across custom resource packs, shaders, or every historical game release.
+      </p>
+      <div style="overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);">
+        <table class="materials-table">
+          <thead>
+            <tr>
+              <th>Palette</th>
+              <th>Blocks</th>
+              <th>Best Use Case</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              PALETTES.map((p) => (
+                <tr>
+                  <td><strong>{p.name}</strong></td>
+                  <td class="mono">{p.blocks.length}</td>
+                  <td style="color: var(--text-muted);">{p.recommendedFor}</td>
+                  <td>
+                    <a href={`${withBase('/')}?palette=${p.id}#generator`} class="btn btn-sm">
+                      Load Palette
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Related Minecraft Tools -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-heading">Explore Specialized Blueprint Workflows</h2>
+      <p class="section-intro">
+        Jump straight to a preconfigured workflow tailored to your build style.
+      </p>
+      <div class="feature-grid">
+        {
+          SEO_PAGE_LIST.map((page) => (
+            <div class="flat-item">
+              <h3>
+                <a href={withBase(`/${page.slug}`)}>{page.navLabel}</a>
+              </h3>
+              <p>{page.lead}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Frequently Asked Questions -->
+  <section class="content-section alt-bg">
+    <div class="container">
+      <h2 class="section-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        {
+          homeFaqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.question}</summary>
+              <div class="faq-answer">{faq.answer}</div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

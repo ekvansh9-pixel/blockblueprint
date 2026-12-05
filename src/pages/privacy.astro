@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CORE_PAGE_META } from '../lib/site';
+
+const meta = CORE_PAGE_META.privacy;
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath="/privacy"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Privacy Policy' },
+  ]}
+>
+  <section class="hero-compact pixel-grid-bg">
+    <div class="container">
+      <div class="hero-eyebrow">Privacy &amp; Data Handling</div>
+      <h1>{meta.h1}</h1>
+      <p class="hero-lead">
+        Your images stay on your device. Core image processing never leaves your browser.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container" style="max-width: 820px;">
+      <h2 class="section-heading">Local Image Processing</h2>
+      <p style="color: var(--text-muted);">
+        When you select, drag and drop, or paste an image into BlockBlueprint, the file is decoded in-memory using browser APIs (<code>createImageBitmap</code> and HTML5 Canvas). No image file, pixel data, or generated blueprint is uploaded to any server.
+      </p>
+
+      <h2 class="section-heading" style="margin-top: 28px;">Local Preferences &amp; Build Progress</h2>
+      <p style="color: var(--text-muted);">
+        BlockBlueprint stores your light/dark theme preference under <code>bb_theme</code> and your optional row-by-row Build Step Mode progress under <code>bb_progress_*</code> in your browser&rsquo;s <code>localStorage</code> so your progress persists across sessions on your device.
+      </p>
+
+      <h2 class="section-heading" style="margin-top: 28px;">Analytics Readiness</h2>
+      <p style="color: var(--text-muted);">
+        If the site operator configures a Google Analytics measurement ID at build time, basic anonymized page-view and tool-action events (such as blueprint dimensions or export clicks—never file names or image contents) may be recorded. No advertising trackers or third-party data brokers are used.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
